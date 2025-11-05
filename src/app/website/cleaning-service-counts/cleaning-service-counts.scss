@@ -1,0 +1,20 @@
+.feature-box {
+    transition: all 0.3s ease;
+}
+
+// .feature-box:hover {
+//     transform: translateY(-5px);
+// }
+
+.icon i {
+    transition: color 0.3s ease;
+}
+
+.feature-box:hover .icon i {
+    color: #0b2255;
+    /* dark blue hover */
+}
+.text-primary {
+    color: #0b2255 !important;
+    /* dark blue hover */
+}

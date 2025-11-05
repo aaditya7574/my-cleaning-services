@@ -1,0 +1,110 @@
+.cleaning-services {
+    background: #fff;
+    text-align: center;
+
+    .cleaning-wrapper {
+        display: flex;
+        justify-content: center;
+        // align-items: stretch;
+        gap: 2rem;
+        position: relative;
+
+        /* middle border line */
+        // .divider {
+        //     width: 1px !important;
+        //     background: rgba(0, 0, 0, 0.1);
+        //     margin: 0 1rem;
+        // }
+
+        >div {
+            flex: 1;
+            padding: 2rem;
+        }
+
+        img.cleaning-img {
+            width: 100%;
+            max-width: 320px;
+            margin: 0 auto 1.5rem;
+            display: block;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0b2255;
+            margin-bottom: 1rem;
+
+            span {
+                background: #0b78a6;
+                color: #fff;
+                padding: 0 0.5rem;
+                border-radius: 4px;
+            }
+        }
+
+        p {
+            font-size: 0.95rem;
+            color: #555;
+            margin-bottom: 1rem;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 1.5rem 0;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.4rem 1rem;
+            text-align: left;
+            max-width: 450px;
+            margin-left: auto;
+            margin-right: auto;
+
+            li {
+                position: relative;
+                padding-left: 1rem;
+                font-size: 0.9rem;
+                color: #333;
+
+                &::before {
+                    content: "•";
+                    position: absolute;
+                    left: 0;
+                    color: #0b78a6;
+                }
+            }
+        }
+
+        .btn-yellow {
+            background: #ffeb3b;
+            color: #0b2255;
+            border: none;
+            border-radius: 50px;
+            padding: 0.8rem 1.8rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+
+            &:hover {
+                background: #0b78a6;
+                color: #fff;
+            }
+        }
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+        .cleaning-wrapper {
+            flex-direction: column;
+            text-align: center;
+
+            .divider {
+                display: none;
+            }
+
+            ul {
+                text-align: center;
+                grid-template-columns: 1fr;
+            }
+        }
+    }
+}

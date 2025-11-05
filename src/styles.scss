@@ -1,1 +1,484 @@
-/* You can add global styles to this file, and also import other style files */
+/* =========================
+   GLOBAL THEME / VARIABLES
+   ========================= */
+
+:root {
+  /* Colors */
+  --brand-primary: #0b78a6;
+  /* deep aqua / trustable */
+  --brand-accent: #ffd166;
+  /* warm accent for CTAs */
+  --neutral-900: #0b0b0b;
+  --neutral-700: #4b5563;
+  --neutral-500: #9aa3ad;
+  --neutral-200: #eef2f5;
+  --white: #ffffff;
+  --bg: var(--neutral-200);
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+
+  /* Typography */
+  --font-sans: "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --base-font-size: 16px;
+  --heading-weight: 700;
+  --body-weight: 400;
+  --radius: 10px;
+  --elevation-1: 0 4px 12px rgba(11, 10, 10, 0.06);
+}
+
+/* Base & layout */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--base-font-size);
+  color: var(--neutral-900);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* Container helpers */
+.container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-md);
+  padding-right: var(--space-md);
+}
+
+@media (min-width: 768px) {
+  .container {
+    max-width: 720px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    max-width: 1100px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container {
+    max-width: 1320px;
+  }
+}
+
+/* =========================
+   REUSABLE UTILITIES
+   ========================= */
+
+/* Display & spacing */
+.d-flex {
+  display: flex;
+}
+
+.d-inline-flex {
+  display: inline-flex;
+}
+
+.align-center {
+  align-items: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mt-sm {
+  margin-top: var(--space-sm);
+}
+
+.mt-md {
+  margin-top: var(--space-md);
+}
+
+.mt-lg {
+  margin-top: var(--space-lg);
+}
+
+.mb-sm {
+  margin-bottom: var(--space-sm);
+}
+
+.mb-md {
+  margin-bottom: var(--space-md);
+}
+
+.mb-lg {
+  margin-bottom: var(--space-lg);
+}
+
+.p-md {
+  padding: var(--space-md);
+}
+
+.p-lg {
+  padding: var(--space-lg);
+}
+
+/* Text utilities */
+.text-center {
+  text-align: center;
+}
+
+.text-muted {
+  color: var(--neutral-700);
+}
+
+.lead {
+  font-size: 1.125rem;
+  color: var(--neutral-900);
+  font-weight: 500;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform .14s ease, box-shadow .14s ease;
+  box-shadow: var(--elevation-1);
+  text-decoration: none;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  // background: linear-gradient(90deg, var(--brand-primary), darken(var(--brand-primary), 6%));
+  color: var(--white);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--brand-primary);
+  border: 1px solid rgba(11, 120, 166, 0.12);
+}
+
+/* Small helpers */
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  background: rgba(11, 120, 166, 0.08);
+  color: var(--brand-primary);
+}
+
+/* Card */
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: var(--space-md);
+  box-shadow: var(--elevation-1);
+}
+
+/* Grid */
+.grid {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.grid-3 {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Image utilities */
+.responsive-img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+/* Form */
+.input,
+textarea,
+select {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #e6e9ee;
+  background: white;
+  font-size: 1rem;
+}
+
+label.form-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--neutral-900);
+}
+
+/* Accessibility focus */
+:focus {
+  outline: 3px solid rgba(11, 120, 166, 0.12);
+  outline-offset: 2px;
+}
+
+/* Small animation for icons */
+.icon-animate {
+  transition: transform .18s ease;
+}
+
+.icon-animate:hover {
+  transform: translateY(-4px);
+}
+
+/* =========================
+   SITE SECTIONS & COMPONENTS
+   ========================= */
+
+/* Header */
+.header {
+  background: linear-gradient(180deg, rgba(11, 120, 166, 0.06), transparent);
+  backdrop-filter: blur(4px);
+  padding: calc(var(--space-sm) + 6px) var(--space-md);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.header .brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+.header .brand .logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--brand-primary), var(--brand-accent));
+  color: white;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+}
+
+/* Hero */
+.hero {
+  padding: var(--space-xl) 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+@media (min-width: 992px) {
+  .hero {
+    grid-template-columns: 1fr 480px;
+  }
+}
+
+.hero .eyebrow {
+  display: inline-block;
+  font-weight: 700;
+  color: var(--brand-primary);
+  margin-bottom: var(--space-sm);
+}
+
+.hero h1 {
+  font-size: 2.25rem;
+  margin: 0 0 var(--space-md) 0;
+  line-height: 1.05;
+}
+
+.hero p {
+  margin: 0;
+  color: var(--neutral-700);
+}
+
+/* Services section */
+.services {
+  padding: var(--space-lg) 0;
+}
+
+.services .section-title {
+  margin-bottom: var(--space-md);
+}
+
+.service-card {
+  display: flex;
+  gap: var(--space-md);
+  align-items: flex-start;
+  padding: var(--space-md);
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(255, 209, 102, 0.06), var(--white));
+  border: 1px solid rgba(10, 10, 10, 0.02);
+}
+
+.service-card h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.service-card p {
+  margin: 0.35rem 0 0 0;
+  color: var(--neutral-700);
+  font-size: 0.95rem;
+}
+
+/* Emphasis list for Commercial & Residential */
+.service-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.service-list li {
+  padding: 8px 0;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border-bottom: 1px dashed rgba(11, 120, 166, 0.05);
+}
+
+.service-list li:last-child {
+  border-bottom: none;
+}
+
+/* CTA strip */
+.cta-strip {
+  background: linear-gradient(90deg, rgba(11, 120, 166, 0.06), rgba(255, 209, 102, 0.04));
+  padding: var(--space-md);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.cta-strip .cta-text {
+  font-weight: 700;
+}
+
+.cta-strip .cta-actions {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+/* Booking / payment box */
+.booking {
+  background: var(--white);
+  padding: var(--space-md);
+  border-radius: 12px;
+  box-shadow: var(--elevation-1);
+}
+
+.booking .small {
+  font-size: 0.9rem;
+  color: var(--neutral-700);
+}
+
+/* Pricing cards / plans */
+.plan {
+  border-radius: 12px;
+  padding: var(--space-md);
+  background: linear-gradient(180deg, #fff, #fbfdff);
+  border: 1px solid rgba(11, 120, 166, 0.04);
+}
+
+.plan .price {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+/* Testimonials */
+.testimonial {
+  background: linear-gradient(180deg, rgba(15, 15, 15, 0.02), rgba(255, 255, 255, 0.02));
+  padding: var(--space-md);
+  border-radius: 12px;
+  font-style: italic;
+}
+
+/* Footer */
+.footer {
+  margin-top: var(--space-xl);
+  padding: var(--space-lg) 0;
+  color: var(--neutral-700);
+}
+
+.footer .footer-col {
+  margin-bottom: var(--space-md);
+}
+
+/* =========================
+   RESPONSIVE + ACCESSIBILITY
+   ========================= */
+
+@media (max-width: 767px) {
+  .hero h1 {
+    font-size: 1.6rem;
+  }
+
+  .grid-3 {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+}
+
+/* High contrast print-friendly adjustments */
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* small helpers for SEO-rich headings */
+.h-eyebrow {
+  color: var(--brand-primary);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+.h1 {
+  font-size: 2rem;
+  font-weight: var(--heading-weight);
+  margin: 0 0 var(--space-md) 0;
+}
